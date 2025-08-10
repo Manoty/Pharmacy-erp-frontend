@@ -1,23 +1,25 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useEffect, useState } from "react";
 
 function App() {
+  const [backendMessage, setBackendMessage] = useState("");
+
+  useEffect(() => {
+    fetch("https://YOUR-BACKEND-URL/api/") // Replace later after backend deploy
+      .then((res) => res.json())
+      .then((data) => setBackendMessage(data.message))
+      .catch((err) => console.error(err));
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ textAlign: "center", padding: "50px", fontFamily: "Arial" }}>
+      <h1>Pharmacy ERP</h1>
+      <p>Manage your pharmacy efficiently — anywhere, anytime.</p>
+      <button style={{ padding: "10px 20px", fontSize: "16px" }}>
+        Learn More
+      </button>
+      <div style={{ marginTop: "30px", color: "green" }}>
+        {backendMessage && <p>Backend says: {backendMessage}</p>}
+      </div>
     </div>
   );
 }
