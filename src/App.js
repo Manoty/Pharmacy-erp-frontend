@@ -4,7 +4,7 @@ function App() {
   const [backendMessage, setBackendMessage] = useState("");
 
   useEffect(() => {
-    fetch("https://YOUR-BACKEND-URL/api/") // Replace later after backend deploy
+    fetch("https://pharmacy-erp-backend-7ljd.onrender.com") // Replace later after backend deploy
       .then((res) => res.json())
       .then((data) => setBackendMessage(data.message))
       .catch((err) => console.error(err));
